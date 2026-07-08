@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CityDataHub
 
 Plateforme Django de collecte, stockage, analyse et visualisation de données urbaines.
@@ -76,3 +77,7 @@ Le projet active les protections Django CSRF, l'authentification, les rôles uti
 ## TomTom API
 
 https://api.tomtom.com/map/1/tile/basic/main/0/0/0.png?view=Unified&key=RtnrFi8IZ3vNOU9LrDWro7JboOc9zsGl
+=======
+# CityHub
+ProjetRNCP
+>>>>>>> 9b35671be8934878d0f6a1442d79f6fdd73a7e9d
