@@ -57,15 +57,19 @@ Mettre à jour depuis les APIs configurées :
 python manage.py update_open_data
 ```
 
-## Structure principale
+## Structure
 
-- `dashboard/models.py` : modèle relationnel PostgreSQL.
+- `dashboard/models.py` : modèles relationnels (Catégorie, Source, Indicateur, Mesure, Alerte, ImportJournal).
 - `dashboard/services/sources.py` : classes orientées objet `SourceDeDonnees`, `SourceCSV`, `SourceAPI`.
-- `dashboard/services/analyse.py` : statistiques, tendances, agrégations.
-- `dashboard/views.py` : vues Django : dashboard, import CSV, mise à jour API.
-- `dashboard/templates/` : interface utilisateur.
-- `sql/` : scripts SQL de création, indexation et nettoyage.
-- `tests/` : scénarios de tests unitaires.
+- `dashboard/services/analyse.py` : statistiques, tendances et préparation des graphiques.
+- `dashboard/services/openweather.py` : récupération des données météo OpenWeatherMap.
+- `dashboard/services/tomtom.py` : récupération des données trafic temps réel TomTom.
+- `dashboard/services/velostan.py` : récupération des stations VélOstan'lib.
+- `dashboard/views.py` : dashboard, import CSV, mises à jour API et cartographie.
+- `dashboard/templates/` : interface utilisateur (dashboard, import, carte mobilité, authentification).
+- `dashboard/tests.py` : scénarios de tests unitaires.
+- `.env` : stockage sécurisé des clés API.
+- `.gitignore` : exclusion des fichiers sensibles et temporaires.
 
 ## Sécurité
 
@@ -81,3 +85,8 @@ https://api.tomtom.com/map/1/tile/basic/main/0/0/0.png?view=Unified&key=RtnrFi8I
 # CityHub
 ProjetRNCP
 >>>>>>> 9b35671be8934878d0f6a1442d79f6fdd73a7e9d
+
+## Push sur Git
+git add .
+git commit -m "UN NOM"
+git push
