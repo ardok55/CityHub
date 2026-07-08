@@ -29,6 +29,6 @@ with open(args.output, 'w', newline='', encoding='utf-8') as f:
     for i in range(args.rows):
         nom, unite, categorie = random.choice(INDICATEURS)
         date = debut + timedelta(minutes=i)
-        valeur = round(random.uniform(0, 100), 2)
+        valeur = round(random.uniform(0, 50), 2)
         writer.writerow([date.isoformat(), nom, valeur, unite, 'Nancy', categorie])
 print(f'CSV généré : {args.output}')

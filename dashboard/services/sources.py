@@ -3,7 +3,32 @@
 Elles illustrent l'héritage demandé : SourceCSV et SourceAPI héritent de la
 classe abstraite SourceDeDonnees. Chaque source sait récupérer et normaliser ses
 données, mais l'enregistrement en base est centralisé pour éviter la duplication.
+
+Gestion des sources de données CityDataHub.
+
+Ce module implémente l'architecture d'acquisition des données
+du projet CityDataHub.
+
+Objectifs :
+    - uniformiser les imports de données ;
+    - gérer les fichiers CSV ;
+    - gérer les APIs Open Data ;
+    - normaliser les données ;
+    - enregistrer les mesures ;
+    - générer les alertes.
+
+Toutes les sources utilisent :
+    - récupération des données brutes ;
+    - normalisation ;
+    - enregistrement en base ;
+    - gestion des alertes.
+
+Cette architecture permet d'ajouter facilement
+de nouvelles sources de données sans modifier
+le reste de l'application.
+
 """
+
 from __future__ import annotations
 from abc import ABC, abstractmethod
 import csv
@@ -18,6 +43,19 @@ from django.utils import timezone
 
 from dashboard.models import Alerte, Categorie, ImportJournal, Indicateur, Mesure, Source
 
+"""
+Représente une donnée métier après normalisation.
+
+Quel que soit le format d'origine
+(CSV, API REST, Open Data, etc.),
+
+toutes les données sont converties
+vers cette structure commune.
+
+Cela simplifie fortement les traitements
+et l'enregistrement en base.
+"""
+
 
 @dataclass
 class LigneNormalisee:
@@ -29,6 +67,21 @@ class LigneNormalisee:
     categorie: str
     localisation: str = ''
     meta: Optional[Dict] = None
+
+"""
+Classe abstraite représentant une source de données.
+
+Cette classe définit les méthodes que chaque source
+doit obligatoirement implémenter :
+
+    - recuperer()
+    - normaliser()
+
+Elle sert de contrat commun aux différentes sources.
+
+Cette approche respecte les principes de programmation
+orientée objet et d'héritage demandés dans le projet.
+"""
 
 
 class SourceDeDonnees(ABC):
