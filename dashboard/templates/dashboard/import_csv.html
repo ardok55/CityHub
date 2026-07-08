@@ -1,0 +1,106 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+
+<style>
+
+.import-container {
+    max-width: 700px;
+    margin: 40px auto;
+}
+
+.import-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.import-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1f2937;
+}
+
+.upload-zone {
+    border: 2px dashed #2563eb;
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    background: #f8fafc;
+    margin-bottom: 20px;
+}
+
+.upload-zone:hover {
+    background: #eff6ff;
+}
+
+input[type="file"] {
+    margin-top: 10px;
+}
+
+.btn-import {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-import:hover {
+    background: #1d4ed8;
+}
+
+.info-box {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+}
+
+</style>
+
+<div class="import-container">
+
+    <div class="import-card">
+
+        <div class="import-title">
+            <h1>📁 Import de données CSV</h1>
+            <p>Chargez vos données urbaines dans CityDataHub</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="upload-zone">
+
+                <h3>📤 Déposer un fichier CSV</h3>
+
+                <p>
+                    Sélectionnez un fichier contenant
+                    vos données environnementales,
+                    mobilité ou équipements.
+                </p>
+
+                {{ form.as_p }}
+
+            </div>
+
+            <button type="submit" class="btn-import">
+                🚀 Importer les données
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+@startuml
+abstract class SourceDeDonnees {
+  +recuperer()
+  +normaliser(ligne)
+  +sauvegarder(lignes)
+}
+class SourceCSV {
+  -chemin_fichier
+  +importer()
+}
+class SourceAPI {
+  -url
+  -mapping
+  +importer()
+}
+class AnalyseurDeDonnees {
+  +statistiques_par_indicateur()
+  +serie_temporelle()
+  +tendance_simple()
+}
+class Categorie
+class Source
+class Indicateur
+class Mesure
+class Alerte
+SourceDeDonnees <|-- SourceCSV
+SourceDeDonnees <|-- SourceAPI
+Categorie "1" -- "*" Indicateur
+Indicateur "1" -- "*" Mesure
+Source "1" -- "*" Mesure
+Mesure "1" -- "0..1" Alerte
+@enduml

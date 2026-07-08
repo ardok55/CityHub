@@ -1,0 +1,187 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+
+<h1 style="
+    text-align:center;
+    color:#1f2937;
+    margin-top:20px;
+    margin-bottom:20px;
+    font-size:32px;
+">
+    Carte de Mobilité
+</h1>
+<div style="
+display:flex;
+gap:20px;
+margin-bottom:20px;
+flex-wrap:wrap;
+text-align:center;
+">
+
+    <div class="card">
+        <h3>🚗 Trafic</h3>
+        <strong>{{ trafic.vitesse }}</strong> km/h
+    </div>
+
+    <div class="card">
+        <h3>🚲 Vélos disponibles</h3>
+        <strong>{{ total_velos }}</strong>
+    </div>
+
+    <div class="card">
+        <h3>🅿️ Places vélos libres</h3>
+        <strong>{{ total_places_velos }}</strong>
+    </div>
+
+    <div class="card">
+        <h3>🅿️ Places parking libres</h3>
+        <strong>{{ total_places_parkings }}</strong>
+    </div>
+
+</div>
+<p>Nombre de stations : {{ stations|length }}</p>
+
+<link rel="stylesheet"
+      href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps.css"/>
+
+<script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps-web.min.js"></script>
+
+<div id="map"
+     style="width:100%;
+            height:700px;
+            border:1px solid #ccc;">
+</div>
+
+<script>
+
+var map = tt.map({
+    key: "{{ tomtom_key }}",
+    container: "map",
+    center: [6.1844, 48.6921],
+    zoom: 13,
+    style: "https://api.tomtom.com/style/1/style/21.1.0-*?map=basic_main&traffic_incidents=incidents_day&traffic_flow=flow_relative&key={{ tomtom_key }}"
+});
+
+map.addControl(new tt.NavigationControl());
+
+new tt.Marker()
+    .setLngLat([6.1844, 48.6921])
+    .addTo(map);
+    
+map.on('load', function() {
+
+const stations = {{ stations_json|safe }};
+
+stations.forEach(function(station) {
+
+let veloIcon = document.createElement("div");
+
+if (station.velos > 10) {
+    veloIcon.innerHTML = "🟢🚲";
+}
+else if (station.velos > 3) {
+    veloIcon.innerHTML = "🟠🚲";
+}
+else {
+    veloIcon.innerHTML = "🔴🚲";
+}
+
+veloIcon.style.fontSize = "25px";
+veloIcon.style.cursor = "pointer";
+
+new tt.Marker({
+    element: veloIcon
+})
+.setLngLat([
+    station.lon,
+    station.lat
+])
+.setPopup(
+    new tt.Popup()
+    .setHTML(
+        "<h3>🚲 " + station.nom + "</h3>" +
+        "<p>Vélos : <strong>" + station.velos + "</strong></p>" +
+        "<p>Places libres : <strong>" + station.places + "</strong></p>"
+    )
+)
+.addTo(map);
+
+
+});
+
+});
+
+const parkings = {{ parkings_json|safe }};
+
+parkings.forEach(function(parking) {
+
+let parkingIcon = document.createElement("div");
+
+if (parking.places > 100) {
+    parkingIcon.innerHTML = "🟢🅿️";
+}
+else if (parking.places > 30) {
+    parkingIcon.innerHTML = "🟠🅿️";
+}
+else {
+    parkingIcon.innerHTML = "🔴🅿️";
+}
+
+parkingIcon.style.fontSize = "25px";
+parkingIcon.style.cursor = "pointer";
+
+    new tt.Marker({
+        element: parkingIcon
+    })
+    .setLngLat([
+        parking.lon,
+        parking.lat
+    ])
+    .setPopup(
+        new tt.Popup()
+        .setHTML(
+            "<h3>🅿️ " + parking.nom + "</h3>" +
+            "<p>Places disponibles : <strong>" +
+            parking.places +
+            "</strong></p>"
+        )
+    )
+    .addTo(map);
+
+});
+
+</script>
+
+<div class="card">
+    <h3>🚗 Trafic Temps Réel Nancy</h3>
+
+    <p>Vitesse actuelle : {{ trafic.vitesse }} km/h</p>
+    <p>Vitesse libre : {{ trafic.vitesse_libre }} km/h</p>
+    <p>Congestion : {{ trafic.congestion }} km/h</p>
+</div>
+
+<h2>Stations vélos</h2>
+
+<ul>
+{% for station in stations %}
+    <li>
+        {{ station.nom }} -
+        🚲 {{ station.velos }} vélos -
+        🅿️ {{ station.places }} places
+    </li>
+{% endfor %}
+</ul>
+
+<script>
+
+
+setTimeout(function() {
+
+    location.reload();
+
+}, 300000); // 300000 ms = 5 min
+
+</script>
+
+{% endblock %}

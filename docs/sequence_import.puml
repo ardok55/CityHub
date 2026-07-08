@@ -1,0 +1,16 @@
+@startuml
+actor Utilisateur
+participant "Django View" as View
+participant "SourceCSV" as CSV
+participant "PostgreSQL" as DB
+participant "Analyseur" as Analyse
+Utilisateur -> View : Upload CSV
+View -> CSV : importer(fichier)
+CSV -> CSV : lecture ligne par ligne
+CSV -> DB : insertion catégories/indicateurs/mesures
+CSV -> DB : création alertes si seuil dépassé
+Utilisateur -> View : consulte dashboard
+View -> Analyse : calcul statistiques
+Analyse -> DB : requêtes agrégées
+View -> Utilisateur : graphiques + alertes
+@enduml
