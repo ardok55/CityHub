@@ -2,86 +2,148 @@
 
 {% block content %}
 
+<!-- ==========================================================
+     STYLE DE LA PAGE D'IMPORT
+     Cette page permet l'import de données CSV dans CityDataHub.
+     ========================================================== -->
+
 <style>
 
-.import-container {
-    max-width: 700px;
-    margin: 40px auto;
-}
+    /* ==========================================================
+       CONTENEUR PRINCIPAL
+       Centre la zone d'import dans la page.
+       ========================================================== */
 
-.import-card {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0,0,0,.12);
-}
+    .import-container {
+        max-width: 700px;
+        margin: 40px auto;
+    }
 
-.import-title {
-    text-align: center;
-    margin-bottom: 20px;
-    color: #1f2937;
-}
+    /* ==========================================================
+       CARTE PRINCIPALE
+       Encadre le formulaire d'import.
+       ========================================================== */
 
-.upload-zone {
-    border: 2px dashed #2563eb;
-    border-radius: 10px;
-    padding: 40px;
-    text-align: center;
-    background: #f8fafc;
-    margin-bottom: 20px;
-}
+    .import-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    }
 
-.upload-zone:hover {
-    background: #eff6ff;
-}
+    /* ==========================================================
+       TITRE DE LA PAGE
+       ========================================================== */
 
-input[type="file"] {
-    margin-top: 10px;
-}
+    .import-title {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #1f2937;
+    }
 
-.btn-import {
-    width: 100%;
-    background: #2563eb;
-    color: white;
-    border: none;
-    padding: 14px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .3s;
-}
+    /* ==========================================================
+       ZONE DE DÉPÔT DU FICHIER
+       Mise en valeur de la sélection du CSV.
+       ========================================================== */
 
-.btn-import:hover {
-    background: #1d4ed8;
-}
+    .upload-zone {
+        border: 2px dashed #2563eb;
+        border-radius: 10px;
+        padding: 40px;
+        text-align: center;
+        background: #f8fafc;
+        margin-bottom: 20px;
+    }
 
-.info-box {
-    margin-top: 20px;
-    padding: 15px;
-    border-radius: 10px;
-    background: #eff6ff;
-    border-left: 5px solid #2563eb;
-}
+    .upload-zone:hover {
+        background: #eff6ff;
+    }
+
+    input[type="file"] {
+        margin-top: 10px;
+    }
+
+    /* ==========================================================
+       BOUTON D'IMPORT
+       Lance le traitement du fichier CSV.
+       ========================================================== */
+
+    .btn-import {
+        width: 100%;
+        background: #2563eb;
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    .btn-import:hover {
+        background: #1d4ed8;
+    }
+
+    /* ==========================================================
+       BLOC D'INFORMATION COMPLÉMENTAIRE
+       Peut être utilisé pour afficher des conseils ou contraintes.
+       ========================================================== */
+
+    .info-box {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        background: #eff6ff;
+        border-left: 5px solid #2563eb;
+    }
 
 </style>
+
+
+<!-- ==========================================================
+     CONTENEUR PRINCIPAL DE LA PAGE
+     ========================================================== -->
 
 <div class="import-container">
 
     <div class="import-card">
 
+        <!-- ======================================================
+             TITRE ET DESCRIPTION
+             ====================================================== -->
+
         <div class="import-title">
-            <h1>📁 Import de données CSV</h1>
-            <p>Chargez vos données urbaines dans CityDataHub</p>
+
+            <h1>
+                📁 Import de données CSV
+            </h1>
+
+            <p>
+                Chargez vos données urbaines dans CityDataHub
+            </p>
+
         </div>
+
+
+        <!-- ======================================================
+             FORMULAIRE D'IMPORT
+             enctype permet l'envoi d'un fichier au serveur.
+             ====================================================== -->
 
         <form method="post" enctype="multipart/form-data">
 
             {% csrf_token %}
 
+            <!-- ==================================================
+                 ZONE DE CHARGEMENT DU CSV
+                 ================================================== -->
+
             <div class="upload-zone">
 
-                <h3>📤 Déposer un fichier CSV</h3>
+                <h3>
+                    📤 Déposer un fichier CSV
+                </h3>
 
                 <p>
                     Sélectionnez un fichier contenant
@@ -89,12 +151,21 @@ input[type="file"] {
                     mobilité ou équipements.
                 </p>
 
+                <!-- Formulaire Django généré automatiquement -->
                 {{ form.as_p }}
 
             </div>
 
-            <button type="submit" class="btn-import">
+            <!-- ==================================================
+                 BOUTON DE LANCEMENT DE L'IMPORT
+                 ================================================== -->
+
+            <button
+                type="submit"
+                class="btn-import">
+
                 🚀 Importer les données
+
             </button>
 
         </form>

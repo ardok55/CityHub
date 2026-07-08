@@ -2,6 +2,22 @@
 
 {% block content %}
 
+<!-- ==========================================================
+     PAGE MOBILITÉ CITYDATAHUB
+
+     Cette page regroupe les principales données de mobilité
+     urbaine récupérées via différentes sources :
+
+     - TomTom Traffic : trafic routier temps réel
+     - VélOstan'lib : stations de vélos en libre-service
+     - Parkings : données de stationnement
+     - KPI de synthèse
+
+     Les données sont récupérées côté serveur (Django)
+     puis injectées dans JavaScript afin d'afficher
+     une cartographie interactive.
+     ========================================================== -->
+
 <h1 style="
     text-align:center;
     color:#1f2937;
@@ -11,6 +27,21 @@
 ">
     Carte de Mobilité
 </h1>
+
+<!-- ==========================================================
+     KPI MOBILITÉ
+
+     Affichage des indicateurs calculés côté serveur :
+
+     🚗 vitesse actuelle du trafic
+     🚲 vélos disponibles
+     🅿️ places vélo libres
+     🅿️ places parking disponibles
+
+     Ces valeurs permettent une lecture rapide de
+     l'état global de la mobilité urbaine.
+     ========================================================== -->
+
 <div style="
 display:flex;
 gap:20px;
@@ -40,12 +71,38 @@ text-align:center;
     </div>
 
 </div>
+
+<!-- ==========================================================
+     INFORMATION DE CONTRÔLE
+
+     Permet de vérifier rapidement que les données
+     VélOstan ont bien été récupérées depuis l'API.
+     ========================================================== -->
+
 <p>Nombre de stations : {{ stations|length }}</p>
+
+<!-- ==========================================================
+     CHARGEMENT DU SDK TOMTOM
+
+     Bibliothèques officielles utilisées pour :
+
+     - l'affichage de la carte
+     - les marqueurs
+     - les fenêtres popup
+     - les couches trafic temps réel
+     ========================================================== -->
 
 <link rel="stylesheet"
       href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps.css"/>
 
 <script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps-web.min.js"></script>
+
+<!-- ==========================================================
+     CONTENEUR PRINCIPAL DE LA CARTE
+
+     La carte est automatiquement générée
+     dans cette balise par le SDK TomTom.
+     ========================================================== -->
 
 <div id="map"
      style="width:100%;
@@ -54,6 +111,21 @@ text-align:center;
 </div>
 
 <script>
+
+/*
+==========================================================
+INITIALISATION DE LA CARTE TOMTOM
+
+Carte centrée sur Nancy.
+
+Les couches suivantes sont activées :
+
+- trafic temps réel
+- congestion
+- incidents routiers
+
+==========================================================
+*/
 
 var map = tt.map({
     key: "{{ tomtom_key }}",
@@ -65,17 +137,53 @@ var map = tt.map({
 
 map.addControl(new tt.NavigationControl());
 
+/*
+==========================================================
+POINT DE RÉFÉRENCE
+
+Marqueur de référence positionné au
+centre-ville de Nancy.
+==========================================================
+*/
+
 new tt.Marker()
     .setLngLat([6.1844, 48.6921])
     .addTo(map);
-    
+
 map.on('load', function() {
+
+/*
+==========================================================
+STATIONS VÉLOSTAN'LIB
+
+Les données proviennent du service Open Data
+de VélOstan'lib.
+
+Chaque station contient :
+
+- nom
+- coordonnées GPS
+- nombre de vélos disponibles
+- nombre de places disponibles
+
+==========================================================
+*/
 
 const stations = {{ stations_json|safe }};
 
 stations.forEach(function(station) {
 
 let veloIcon = document.createElement("div");
+
+/*
+Couleur du marqueur selon la disponibilité.
+
+🟢 Forte disponibilité
+
+🟠 Disponibilité moyenne
+
+🔴 Faible disponibilité
+*/
 
 if (station.velos > 10) {
     veloIcon.innerHTML = "🟢🚲";
@@ -97,6 +205,12 @@ new tt.Marker({
     station.lon,
     station.lat
 ])
+
+/*
+Fenêtre affichée lors du clic
+sur une station vélo.
+*/
+
 .setPopup(
     new tt.Popup()
     .setHTML(
@@ -107,16 +221,34 @@ new tt.Marker({
 )
 .addTo(map);
 
-
 });
 
 });
+
+/*
+==========================================================
+PARKINGS
+
+Les parkings sont actuellement définis
+dans le backend Django.
+
+Une évolution future pourra consister à
+utiliser une API Open Data temps réel
+du Grand Nancy.
+
+==========================================================
+*/
 
 const parkings = {{ parkings_json|safe }};
 
 parkings.forEach(function(parking) {
 
 let parkingIcon = document.createElement("div");
+
+/*
+Couleur du marqueur selon le nombre
+de places disponibles.
+*/
 
 if (parking.places > 100) {
     parkingIcon.innerHTML = "🟢🅿️";
@@ -153,13 +285,39 @@ parkingIcon.style.cursor = "pointer";
 
 </script>
 
+<!-- ==========================================================
+     DONNÉES TRAFIC TOMTOM
+
+     Informations calculées côté serveur à partir
+     de l'API TomTom Traffic :
+
+     - vitesse réelle
+     - vitesse théorique
+     - niveau de congestion
+
+     ========================================================== -->
+
 <div class="card">
+
     <h3>🚗 Trafic Temps Réel Nancy</h3>
 
     <p>Vitesse actuelle : {{ trafic.vitesse }} km/h</p>
     <p>Vitesse libre : {{ trafic.vitesse_libre }} km/h</p>
     <p>Congestion : {{ trafic.congestion }} km/h</p>
+
 </div>
+
+<!-- ==========================================================
+     LISTE TEXTUELLE DES STATIONS
+
+     Cette liste permet :
+
+     - de contrôler les données reçues
+     - de disposer d'une vue complémentaire
+       à la cartographie
+     - de faciliter le débogage
+
+     ========================================================== -->
 
 <h2>Stations vélos</h2>
 
@@ -175,12 +333,28 @@ parkingIcon.style.cursor = "pointer";
 
 <script>
 
+/*
+==========================================================
+ACTUALISATION AUTOMATIQUE
+
+La page est rechargée toutes les 5 minutes.
+
+Objectifs :
+
+- mise à jour du trafic TomTom
+- mise à jour des stations VélOstan
+- mise à jour des KPI mobilité
+
+Sans intervention de l'utilisateur.
+
+==========================================================
+*/
 
 setTimeout(function() {
 
     location.reload();
 
-}, 300000); // 300000 ms = 5 min
+}, 300000);
 
 </script>
 
