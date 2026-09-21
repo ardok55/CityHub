@@ -23,6 +23,8 @@ cp .env.example .env
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
+
+deactivate 
 ```
 
 ## Configuration PostgreSQL
@@ -90,3 +92,23 @@ ProjetRNCP
 git add .
 git commit -m "UN NOM"
 git push
+
+
+## Sécurité
+
+Mesures mises en œuvre :
+
+- Authentification Django
+- Gestion des sessions utilisateur
+- Protection CSRF
+- Protection Clickjacking
+- Protection MIME Sniffing
+- Gestion des permissions d'accès
+- Isolation des clés API dans un fichier .env
+
+## Test unitaire commande à run pour déroulé une série de test
+python manage.py test dashboard -v 2
+
+# Run WLS windows
+wsl.exe -d Ubuntu-24.04
+login / mdp = u008812

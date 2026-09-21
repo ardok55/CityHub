@@ -219,4 +219,30 @@ new Chart(
 
 </script>
 
+<script>
+
+// Mise à jour météo toutes les 1 minute
+setInterval(function () {
+
+    fetch("{% url 'update_weather' %}");
+
+}, 60000);
+
+// Mise à jour trafic toutes les 1 minute
+setInterval(function () {
+
+    fetch("{% url 'update_trafic' %}");
+
+}, 60000);
+
+// Rafraîchissement du dashboard toutes les 1 minute
+setInterval(function () {
+
+    location.reload();
+
+}, 60000);
+
+</script>
+
+
 {% endblock %}

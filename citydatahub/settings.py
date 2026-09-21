@@ -81,3 +81,32 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 #Delogue
 
 LOGOUT_REDIRECT_URL = 'login'
+
+# ============================================================================
+# SECURITE DJANGO
+# ============================================================================
+
+# Protection des cookies de session
+SESSION_COOKIE_HTTPONLY = True
+
+# Protection du cookie CSRF
+CSRF_COOKIE_HTTPONLY = True
+
+# Empêche certaines attaques "clickjacking"
+X_FRAME_OPTIONS = "DENY"
+
+# Empêche le navigateur de deviner les types MIME
+SECURE_CONTENT_TYPE_NOSNIFF = True
+
+# Politique de référent
+SECURE_REFERRER_POLICY = "same-origin"
+
+# Cookies avec stratégie SameSite
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+
+# Clients autorisé à se connecter
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+]

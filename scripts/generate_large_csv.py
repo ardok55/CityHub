@@ -21,7 +21,7 @@ parser.add_argument('--output', required=True)
 args = parser.parse_args()
 
 Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-debut = datetime.now() - timedelta(days=365)
+debut = datetime.now() - timedelta(days=30)
 
 with open(args.output, 'w', newline='', encoding='utf-8') as f:
     writer = csv.writer(f)
